@@ -1,19 +1,500 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For My Parents</title>
-<style>
-*{box-sizing:border-box}body{margin:0;color:#fff5e9;font-family:Georgia,serif;text-align:center;background:radial-gradient(ellipse at 50% 15%,#722e71,#28113e 55%,#090c25);min-height:100vh;overflow-x:hidden}#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}.screen{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px;animation:enter .7s ease both}.hidden{display:none!important}@keyframes enter{from{opacity:0;transform:translateY(20px) scale(.96)}to{opacity:1;transform:none}}.sub{font: bold 12px Arial;letter-spacing:4px;color:#ffcfde}h1{font-size:clamp(40px,10vw,76px);line-height:1.05;color:#ffe1a2;text-shadow:0 3px #9e4d36,0 7px 20px #ff83a866;margin:20px 0}h2{color:#ffe1a2;font-size:clamp(27px,7vw,40px)}button{border:1px solid #ffe4ad;border-radius:40px;padding:15px 27px;margin:14px 5px;background:linear-gradient(#fff3c8,#ffb64e);color:#532638;font-size:17px;font-weight:bold;box-shadow:0 5px #a45b39,0 10px 24px #0005;cursor:pointer}button:active{transform:translateY(4px)}.heart-scene{width:200px;height:180px;perspective:650px;display:grid;place-items:center;position:relative;margin:25px auto 5px}.heart{width:170px;height:170px;overflow:visible;filter:drop-shadow(0 14px 10px #0007) drop-shadow(0 0 20px #ff538b99);animation:float 3s ease-in-out infinite;transform-style:preserve-3d}.halo{position:absolute;inset:8px;border:1px solid #ffb6cb88;border-radius:50%;box-shadow:0 0 30px #ff5f9c55;animation:halo 4s ease-in-out infinite;pointer-events:none}@keyframes float{0%,100%{transform:translateY(0) rotateY(-16deg) rotateZ(-5deg)}50%{transform:translateY(-14px) rotateY(18deg) rotateZ(5deg)}}@keyframes halo{50%{transform:scale(1.12);opacity:.45}}.card{width:min(100%,540px);padding:24px 16px;border-radius:28px;background:linear-gradient(145deg,#ffffff26,#ffffff0b);border:1px solid #ffffff55;box-shadow:0 20px 50px #0006;backdrop-filter:blur(12px)}.photos{display:flex;justify-content:center;gap:15px;margin:24px 0;perspective:800px}.photo{width:46%;max-width:190px;padding:7px;background:linear-gradient(135deg,#fff1bc,#d58b42,#fff1bc);border-radius:17px;box-shadow:0 12px 20px #0006;transform:rotate(-4deg);transition:transform .3s}.photo:last-child{transform:rotate(4deg)}.photo:active{transform:scale(1.06)}.photo img{width:100%;height:clamp(130px,42vw,210px);object-fit:cover;border-radius:11px;display:block;background:#e9b6c8}.photo p{color:#602b37;font-weight:bold;margin:8px}.message{font-family:'Noto Sans Kannada',sans-serif;font-size:19px;line-height:1.9}.envelope{font-size:75px;animation:float 3s infinite}.signature{font-size:28px;color:#ffe1a2;font-style:italic}.small{font:12px Arial;letter-spacing:2px;color:#ffd5e5}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body>
-<canvas id="sky" aria-hidden="true"></canvas>
-<section class="screen" id="welcome"><div class="sub">A YEAR-END SURPRISE</div>
-<div class="heart-scene"><div class="halo"></div><svg class="heart" viewBox="0 0 200 200" aria-label="Glowing heart"><defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0dd"/><stop offset=".28" stop-color="#ff92b1"/><stop offset=".65" stop-color="#f33379"/><stop offset="1" stop-color="#a20b50"/></linearGradient><linearGradient id="edge" x2="0" y2="1"><stop stop-color="#ffb2c6"/><stop offset="1" stop-color="#750d49"/></linearGradient></defs><path d="M100 174 C80 154 12 112 12 65 C12 19 68 8 100 49 C132 8 188 19 188 65 C188 112 120 154 100 174Z" fill="url(#edge)" transform="translate(0 9)"/><path d="M100 174 C80 154 12 112 12 65 C12 19 68 8 100 49 C132 8 188 19 188 65 C188 112 120 154 100 174Z" fill="url(#shine)" stroke="#ffbed0" stroke-width="2"/><path d="M32 65 C32 39 60 28 78 42" fill="none" stroke="#fff1e6" stroke-width="8" stroke-linecap="round" opacity=".65"/></svg></div>
-<h1>For My Parents</h1><p class="small">WITH LOVE • 2026</p><button onclick="go('parents')">Open Surprise ✨</button></section>
-<section class="screen hidden" id="parents"><div class="card"><div class="sub">MY FOREVER WORLD</div><h1>Mom &amp; Dad</h1><div class="photos"><div class="photo"><img src="mom.jpg" alt="Mom"><p>Mom ❤️</p></div><div class="photo"><img src="dad.jpg" alt="Dad"><p>Dad ❤️</p></div></div><button onclick="go('letter')">Read My Letter 💌</button></div></section>
-<section class="screen hidden" id="letter"><div class="card"><div class="envelope">💌</div><h2>Dear Mom &amp; Dad</h2><div class="message" lang="kn"><p>ಪ್ರೀತಿಯ ಅಪ್ಪ ಅಮ್ಮನಿಗೆ,</p><p>ಈ ವರ್ಷ ಮುಗಿಯುವ ಮುನ್ನ ನಿಮಗೆ ಒಂದು ಮಾತು ಹೇಳಬೇಕು ಅನಿಸಿತು.</p><p>ನನ್ನ ಪ್ರತಿಯೊಂದು ಸಂತೋಷದ ಹಿಂದೆ ನಿಮ್ಮ ನಗು ಇದೆ. ನನ್ನ ಪ್ರತಿಯೊಂದು ಗೆಲುವಿನ ಹಿಂದೆ ನಿಮ್ಮ ತ್ಯಾಗ ಇದೆ.</p><p>ನನಗಾಗಿ ನೀವು ಮಾಡಿದ ಎಲ್ಲದಕ್ಕೂ ಎಷ್ಟು ಧನ್ಯವಾದ ಹೇಳಿದರೂ ಸಾಲದು.</p><p>ಮುಂದಿನ ವರ್ಷವೂ ನಿಮ್ಮ ಮುಖದಲ್ಲಿ ಸದಾ ನಗು ಇರಲಿ. ನಿಮ್ಮ ಆರೋಗ್ಯ ಚೆನ್ನಾಗಿರಲಿ ❤️</p></div><div class="signature">With Love, Nayana G </div><button onclick="go('welcome')">Replay ✨</button></div></section>
-<script>
-function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('hidden',s.id!==id));window.scrollTo(0,0);burst(innerWidth/2,innerHeight*.3,80)}
-const c=document.getElementById('sky'),ctx=c.getContext('2d');let w,h,particles=[],stars=[],last=0,next=0;const colors=['#ffb6d1','#ffd578','#ff639f','#b99aff','#fff2ce','#72ddff'];
-function resize(){w=innerWidth;h=innerHeight;let d=Math.min(devicePixelRatio||1,2);c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:65},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.4,p:Math.random()*6}))}addEventListener('resize',resize);resize();
-function burst(x,y,n=55){let col=colors[Math.floor(Math.random()*colors.length)];for(let i=0;i<n;i++){let a=Math.random()*Math.PI*2,v=1.2+Math.random()*4;particles.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,life:1,decay:.009+Math.random()*.012,col,trail:true})}if(particles.length>650)particles.splice(0,particles.length-650)}
-function frame(t){let dt=Math.min(2,(t-last)/16.67||1);last=t;ctx.clearRect(0,0,w,h);for(let s of stars){ctx.globalAlpha=.35+.3*Math.sin(t*.002+s.p);ctx.fillStyle='#fff3d7';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}if(t>=next&&!document.hidden){burst(w*(.15+Math.random()*.7),h*(.1+Math.random()*.35),55);next=t+1400+Math.random()*1100}particles=particles.filter(p=>p.life>0);for(let p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vx*=.985;p.vy=p.vy*.985+.025*dt;p.life-=p.decay*dt;ctx.globalAlpha=Math.max(0,p.life);ctx.strokeStyle=p.col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(p.x-p.vx*3,p.y-p.vy*3);ctx.stroke();ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;requestAnimationFrame(frame)}requestAnimationFrame(frame);
-</script></body></html>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dear Parents ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:#10071e;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+overflow-x:hidden;
+}
+
+#sky{
+position:fixed;inset:0;
+background:radial-gradient(ellipse at top,#592464,#190d30 55%,#050310);
+z-index:-2;
+}
+
+#stars,#fx{
+position:fixed;inset:0;
+width:100%;height:100%;
+pointer-events:none;
+}
+
+#stars{z-index:-1}
+#fx{z-index:5}
+
+.star{
+position:absolute;
+background:#ffe5a5;
+border-radius:50%;
+animation:twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+from{opacity:.15}
+to{opacity:1;box-shadow:0 0 10px gold}
+}
+
+.screen{
+min-height:100vh;
+min-height:100dvh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+padding:25px;
+}
+
+.hidden{display:none!important}
+
+.gold{
+color:#ffda85;
+text-shadow:0 0 18px #ffad38;
+}
+
+h1{
+font-size:clamp(38px,10vw,76px);
+margin:15px;
+}
+
+h2{
+font-size:clamp(26px,7vw,42px);
+}
+
+.label{
+color:#ffdb94;
+font-size:12px;
+letter-spacing:4px;
+}
+
+button{
+border:1px solid #ffe7aa;
+border-radius:40px;
+padding:15px 28px;
+background:linear-gradient(135deg,#fff4c4,#ffb735,#ffe5a0);
+color:#301600;
+font-weight:bold;
+font-size:17px;
+box-shadow:0 0 22px #ffb73566;
+cursor:pointer;
+margin:12px;
+}
+
+/* NEW HEART ANIMATION */
+
+#heart{
+width:min(75vw,300px);
+height:min(75vw,300px);
+position:relative;
+cursor:pointer;
+border:none;
+background:transparent;
+box-shadow:none;
+animation:heartbeat 1.6s infinite;
+padding:0;
+}
+
+#heart svg{
+width:100%;
+height:100%;
+filter:drop-shadow(0 0 15px #ff427d);
+animation:heartGlow 1.6s infinite;
+}
+
+#heart span{
+position:absolute;
+top:42%;
+left:0;
+width:100%;
+color:white;
+font-size:clamp(23px,6vw,32px);
+text-shadow:0 2px 8px #8a0033;
+}
+
+@keyframes heartbeat{
+0%,100%{transform:scale(1)}
+15%{transform:scale(1.12)}
+30%{transform:scale(1)}
+45%{transform:scale(1.07)}
+60%{transform:scale(1)}
+}
+
+@keyframes heartGlow{
+0%,100%{
+filter:drop-shadow(0 0 12px #ff427d);
+}
+15%,45%{
+filter:drop-shadow(0 0 32px #ff427d);
+}
+}
+
+/* PHOTO ANIMATION */
+
+.frame{
+width:min(85vw,370px);
+padding:7px;
+border-radius:22px;
+background:linear-gradient(135deg,#fff4c2,#b47a20,#ffe8a6);
+box-shadow:0 0 35px #ffb64c88;
+animation:flip 1s ease;
+}
+
+.frame img{
+width:100%;
+height:min(55vh,420px);
+object-fit:contain;
+display:block;
+border-radius:16px;
+background:#160b22;
+}
+
+@keyframes flip{
+from{transform:perspective(1000px) rotateY(90deg);opacity:0}
+to{transform:perspective(1000px) rotateY(0);opacity:1}
+}
+
+/* LETTER */
+
+.letter{
+width:min(95%,620px);
+padding:24px;
+border:1px solid #e9bd70;
+border-radius:24px;
+background:rgba(35,16,49,.94);
+box-shadow:0 0 35px #ffb64c44;
+}
+
+#message{
+font-size:19px;
+line-height:1.9;
+color:#fff0d5;
+white-space:pre-wrap;
+}
+
+/* SIGNATURE */
+
+.signature{
+font-family:Georgia,serif;
+font-style:italic;
+font-size:26px;
+color:#ffda85;
+text-shadow:0 0 15px #ffad38;
+margin:25px 0 10px;
+}
+
+#music{
+position:fixed;
+right:8px;top:8px;
+z-index:10;
+padding:8px 14px;
+font-size:14px;
+}
+
+.floating{
+position:fixed;
+bottom:-40px;
+pointer-events:none;
+animation:rise 7s linear forwards;
+}
+
+@keyframes rise{
+to{transform:translateY(-115vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div id="sky"></div>
+<div id="stars"></div>
+<canvas id="fx"></canvas>
+
+<audio id="song" src="song.mp3" loop></audio>
+<button id="music" class="hidden">🎵 Music</button>
+
+<!-- START HEART -->
+
+<section class="screen" id="start">
+
+<p class="label">A SPECIAL SURPRISE</p>
+
+<button id="heart" aria-label="Open surprise for Dear Parents">
+
+<svg viewBox="0 0 200 200">
+<defs>
+<linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#ff9cb9"/>
+<stop offset="45%" stop-color="#ff3878"/>
+<stop offset="100%" stop-color="#a60045"/>
+</linearGradient>
+</defs>
+
+<path d="M100 180 C75 155 8 112 8 62 C8 8 70 0 100 48 C130 0 192 8 192 62 C192 112 125 155 100 180Z"
+fill="url(#pink)" stroke="#ffd1e0" stroke-width="2"/>
+</svg>
+
+<span>Dear Parents</span>
+
+</button>
+
+<p class="label">TOUCH THE HEART</p>
+
+</section>
+
+<!-- MOM -->
+
+<section class="screen hidden" id="mom">
+
+<p class="label">MY FIRST LOVE</p>
+<h1 class="gold">Mom ❤️</h1>
+
+<div class="frame">
+<img src="mom.jpg" alt="Mom">
+</div>
+
+<p>My greatest blessing</p>
+
+<button onclick="show('dad')">Next ✨</button>
+
+</section>
+
+<!-- DAD -->
+
+<section class="screen hidden" id="dad">
+
+<p class="label">MY STRENGTH</p>
+<h1 class="gold">Dad ❤️</h1>
+
+<div class="frame">
+<img src="dad.jpg" alt="Dad">
+</div>
+
+<p>My forever hero</p>
+
+<button onclick="show('both')">Next ✨</button>
+
+</section>
+
+<!-- BOTH -->
+
+<section class="screen hidden" id="both">
+
+<p class="label">MY WHOLE WORLD</p>
+<h2 class="gold">Amma & Appa ❤️</h2>
+
+<div class="frame">
+<img src="together.jpg" alt="Parents together">
+</div>
+
+<button onclick="show('letter');typeMessage()">
+Open Letter 💌
+</button>
+
+</section>
+
+<!-- LETTER -->
+
+<section class="screen hidden" id="letter">
+
+<div class="letter">
+
+<h2 class="gold">💌 ಅಪ್ಪ ಅಮ್ಮನಿಗೆ</h2>
+
+<div id="message"></div>
+
+<p id="letterSign" class="signature hidden">
+❤️ Wishes from Nayana ❤️
+</p>
+
+<button id="finalBtn" class="hidden" onclick="finish()">
+Final Surprise 🎆
+</button>
+
+</div>
+</section>
+
+<!-- NEW YEAR SURPRISE -->
+
+<section class="screen hidden" id="end">
+
+<p class="label">A BEAUTIFUL NEW BEGINNING</p>
+
+<h1 class="gold">2027</h1>
+
+<h2 class="gold">Happy New Year</h2>
+
+<h2>Amma & Appa ❤️</h2>
+
+<p>Love you both forever!</p>
+
+<p class="signature">
+❤️ Wishes from Nayana ❤️
+</p>
+
+<button onclick="location.reload()">Replay 🎁</button>
+
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const song=$("song");
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>{
+s.classList.add("hidden");
+});
+$(id).classList.remove("hidden");
+window.scrollTo(0,0);
+burst(2);
+}
+
+$("heart").onclick=()=>{
+song.play().catch(()=>{});
+$("music").classList.remove("hidden");
+show("mom");
+};
+
+$("music").onclick=()=>{
+if(song.paused){
+song.play().then(()=>{
+$("music").textContent="🔊 Music";
+}).catch(()=>{});
+}else{
+song.pause();
+$("music").textContent="🔇 Music";
+}
+};
+
+for(let i=0;i<100;i++){
+let s=document.createElement("div");
+s.className="star";
+let size=1+Math.random()*3;
+s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${size}px;height:${size}px;animation-delay:${Math.random()*3}s`;
+$("stars").appendChild(s);
+}
+
+const message=`ಪ್ರೀತಿಯ ಅಪ್ಪ ಮತ್ತು ಅಮ್ಮನಿಗೆ… ❤️
+
+ನನ್ನ ಜೀವನದ ಮೊದಲ ಗುರುಗಳು ನೀವು, ನನ್ನ ಮೊದಲ ಪ್ರಪಂಚವೂ ನೀವೇ.
+
+ನನ್ನ ಪ್ರತಿಯೊಂದು ನಗುವಿನ ಹಿಂದೆ ನಿಮ್ಮ ಪ್ರೀತಿ ಇದೆ. ನನ್ನ ಪ್ರತಿಯೊಂದು ಯಶಸ್ಸಿನ ಹಿಂದೆ ನಿಮ್ಮ ತ್ಯಾಗವಿದೆ.
+
+ನನಗಾಗಿ ನೀವು ಪಟ್ಟ ಪ್ರತಿಯೊಂದು ಕಷ್ಟವನ್ನೂ ನಾನು ಎಂದಿಗೂ ಮರೆಯುವುದಿಲ್ಲ.
+
+ಈ ಹೊಸ ವರ್ಷದಲ್ಲಿ ನಿಮ್ಮ ಮುಖದಲ್ಲಿ ಸದಾ ನಗು ಇರಬೇಕು. ನಿಮ್ಮ ಜೀವನದಲ್ಲಿ ಸಂತೋಷ, ಆರೋಗ್ಯ ಮತ್ತು ನೆಮ್ಮದಿ ತುಂಬಿರಬೇಕು.
+
+ನಿಮ್ಮ ಮಗಳಾಗಿ ಹುಟ್ಟಿರುವುದೇ ನನ್ನ ಜೀವನದ ದೊಡ್ಡ ಅದೃಷ್ಟ.💙
+
+
+ಹೊಸ ವರ್ಷದ ಹಾರ್ದಿಕ ಶುಭಾಶಯಗಳು! 🎆`;
+
+let typing=false;
+
+function typeMessage(){
+if(typing)return;
+typing=true;
+
+const parts=typeof Intl.Segmenter==="function"
+?Array.from(new Intl.Segmenter("kn",{granularity:"grapheme"}).segment(message),x=>x.segment)
+:Array.from(message);
+
+let i=0;
+
+function write(){
+if(i<parts.length){
+$("message").textContent+=parts[i++];
+setTimeout(write,30);
+}else{
+$("letterSign").classList.remove("hidden");
+$("finalBtn").classList.remove("hidden");
+}
+}
+write();
+}
+
+const canvas=$("fx");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+canvas.width=innerWidth;
+canvas.height=innerHeight;
+}
+resize();
+addEventListener("resize",resize);
+
+function explode(){
+let x=canvas.width*(.15+Math.random()*.7);
+let y=canvas.height*(.1+Math.random()*.4);
+let hue=Math.random()*360;
+
+for(let i=0;i<90;i++){
+let a=Math.random()*Math.PI*2;
+let v=1+Math.random()*5;
+
+particles.push({
+x,y,
+vx:Math.cos(a)*v,
+vy:Math.sin(a)*v,
+life:1,hue
+});
+}
+}
+
+function burst(n){
+let count=0;
+let timer=setInterval(()=>{
+explode();
+if(++count>=n)clearInterval(timer);
+},350);
+}
+
+function animate(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles=particles.filter(p=>p.life>0);
+
+for(let p of particles){
+ctx.beginPath();
+ctx.fillStyle=`hsla(${p.hue},100%,70%,${p.life})`;
+ctx.arc(p.x,p.y,2.5,0,Math.PI*2);
+ctx.fill();
+
+p.x+=p.vx;
+p.y+=p.vy;
+p.vy+=.035;
+p.life-=.013;
+}
+requestAnimationFrame(animate);
+}
+animate();
+
+function finish(){
+show("end");
+burst(15);
+}
+
+setInterval(()=>{
+if(!$("start").classList.contains("hidden"))return;
+
+let h=document.createElement("div");
+h.className="floating";
+h.textContent=["❤️","✨","💛"][Math.floor(Math.random()*3)];
+h.style.left=Math.random()*95+"%";
+h.style.fontSize=15+Math.random()*20+"px";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),7000);
+},700);
+</script>
+
+</body>
+</html>
